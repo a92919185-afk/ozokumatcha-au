@@ -194,26 +194,28 @@
         }
 
         .hero-grid {
-            display: flex;
-            flex-direction: column;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
             align-items: center;
-            max-width: 900px;
-            margin: 0 auto;
         }
 
         .hero-content {
-            width: 100%;
-            text-align: center;
+            text-align: left;
         }
 
         .reviews-badge {
             display: inline-flex;
             align-items: center;
-            gap: 5px;
+            gap: 8px;
             font-size: 0.9rem;
             font-weight: 600;
-            color: var(--text-muted);
-            margin-bottom: 15px;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            background: #fbfbf4;
+            padding: 6px 16px;
+            border-radius: 100px;
+            border: 1px solid #e2e8d1;
         }
 
         .reviews-badge .stars {
@@ -233,7 +235,7 @@
             font-size: 1.15rem;
             color: var(--text-muted);
             margin-bottom: 25px;
-            max-width: 90%;
+            width: 100%;
         }
 
         .benefits-list {
@@ -320,18 +322,19 @@
         }
 
         .cta-button {
-            display: block;
-            width: 100%;
+            display: inline-block;
+            width: fit-content;
+            min-width: 380px;
             background: #000;
             color: #fff;
             text-align: center;
-            padding: 18px 24px;
+            padding: 22px 40px;
             font-size: 1.1rem;
             font-weight: 700;
             text-transform: uppercase;
             text-decoration: none;
             border-radius: var(--border-radius);
-            margin-bottom: 20px;
+            margin-bottom: 25px;
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
             transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
             letter-spacing: 0.5px;
@@ -345,8 +348,8 @@
 
         .trust-icons {
             display: flex;
-            justify-content: space-between;
-            text-align: center;
+            gap: 25px;
+            text-align: left;
             margin-top: 15px;
         }
 
@@ -379,7 +382,7 @@
         .main-image-box {
             flex: 1;
             background: #e2e8d1;
-            border-radius: 12px;
+            border-radius: 24px;
             position: relative;
             display: flex;
             justify-content: center;
@@ -387,6 +390,12 @@
             overflow: hidden;
             height: auto;
             min-height: 520px;
+            box-shadow: 0 20px 40px rgba(23, 66, 48, 0.12);
+            transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .main-image-box:hover {
+            transform: scale(1.02);
         }
 
         .main-image-box img {
@@ -395,6 +404,19 @@
             max-height: 100%;
             object-fit: contain;
             border-radius: 24px;
+            animation: fadeInScale 1.2s ease-out;
+        }
+
+        @keyframes fadeInScale {
+            0% {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
         }
 
         .thumb-grid {
@@ -733,6 +755,24 @@
 
             .hero .subtitle {
                 text-align: center;
+                max-width: 90%;
+                margin: 0 auto 25px;
+            }
+
+            .hero-content {
+                text-align: center;
+            }
+
+            .hero-grid {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                max-width: 100%;
+            }
+
+            .hero-visuals {
+                order: -1;
+                margin: 30px 0 !important;
             }
 
             .center-product-img {
@@ -743,12 +783,15 @@
             }
 
             .hero-visuals {
-                margin-top: 20px;
-                height: auto;
+                margin: 30px 0 !important;
             }
 
             .main-image-box {
                 min-height: auto;
+            }
+
+            .main-image-box:hover {
+                transform: none;
             }
 
             .features-section h2 {
@@ -777,8 +820,15 @@
             }
 
             .cta-button {
+                display: block;
                 width: 100%;
+                min-width: auto;
                 padding: 18px 20px;
+            }
+
+            .trust-icons {
+                justify-content: space-between;
+                gap: 10px;
             }
 
             .top-banner-light {
@@ -905,14 +955,6 @@
                 <p class="subtitle">Ōzoku Ceremonial Grade Matcha Powder for Smooth Caffeine, Matcha Latte & Energy
                     Worth Your Money</p>
 
-                <div class="hero-visuals" style="margin: 30px 0;">
-                    <div class="main-image-box">
-                        <img src="ozoku-ceremonial-matcha-powder-main.webp"
-                            alt="Ōzoku Premium Ceremonial Grade Matcha Green Tea Powder" width="480" height="520"
-                            loading="eager" />
-                    </div>
-                </div>
-
                 <ul class="benefits-list">
                     <li>Shade-grown for peak potency</li>
                     <li>137x the antioxidants of green tea</li>
@@ -973,6 +1015,14 @@
                             </svg></div>
                         <span>LAB-TESTED</span>
                     </div>
+                </div>
+            </div>
+
+            <div class="hero-visuals">
+                <div class="main-image-box">
+                    <img src="ozoku-ceremonial-matcha-powder-main.webp"
+                        alt="Ōzoku Premium Ceremonial Grade Matcha Green Tea Powder" width="480" height="520"
+                        loading="eager" />
                 </div>
             </div>
 
